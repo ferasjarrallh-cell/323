@@ -1,0 +1,28 @@
+workflows:
+  ipa:
+    name: MixPlus unsigned IPA
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          D=Assets.xcassets/AppIcon.appiconset
+          mkdir -p $D
+          cp icon.png $D/
+          echo '{"images":[{"filename":"icon.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > $D/Contents.json
+          brew install xcodegen
+          xcodegen generate
+      - name: Build IPA
+        script: |
+          set -e
+          xcodebuild -project MixPlus.xcodeproj -scheme MixPlus -configuration Release -sdk iphoneos -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build
+          APP=dd/Build/Products/Release-iphoneos/MixPlus.app
+          test -x $APP/MixPlus
+          test -f $APP/Assets.car
+          plutil -p $APP/Info.plist
+          mkdir Payload && cp -R $APP Payload/
+          zip -qry MixPlus.ipa Payload
+    artifacts:
+      - MixPlus.ipa
+      - MixPlus.xcodeproj

@@ -1,0 +1,25 @@
+name: MixPlus
+options: {deploymentTarget: {iOS: "15.0"}}
+targets:
+  MixPlus:
+    type: application
+    platform: iOS
+    sources: [main.mm, SoftBody.h, Assets.xcassets]
+    dependencies:
+      - sdk: UIKit.framework
+      - sdk: Foundation.framework
+      - sdk: SceneKit.framework
+      - sdk: CoreGraphics.framework
+      - sdk: QuartzCore.framework
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mixplus.crashsim
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CLANG_ENABLE_OBJC_ARC: YES
+        SDKROOT: iphoneos
+        ARCHS: arm64
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        TARGETED_DEVICE_FAMILY: "1,2"
